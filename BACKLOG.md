@@ -4,6 +4,23 @@ Updated 2026-12-16. BC decides the order. Pick ideas by number.
 
 ## Done
 
+- v0.14.0 (2026-12-16), the grappling hook and the whip out (BC's picks on the decision page: pull then hold to swing, glowing hook points, the roll as it is, the sword and a hook that yanks foes, rope colours). Hook on H, RB or a big touch button next to Jump. A tap zips Wren up to a glowing ring. A hold swings her under it, pumped with left and right, and letting go flings her on. Jump on the rope jumps off. With no ring near, the hook yanks a foe close and stuns it. Ten rings in the hollow and a high ledge with coins only the hook reaches. The whip is gone: a trip starts with the Rusty Sword and an empty second slot, old whip trips carry on with the sword, the four whip colours are rope colours, "Hook 10 times" replaces the whip tip goal and Records counts Hook catches. Use moved to LB. Version 0.14.0, code 15.
+
+### Judgment calls in v0.14.0 (for BC)
+
+1. The hook is on H and Xbox RB. Use moved from RB to LB. The Journal lost its pad button and opens from the Menu. A controls file saved before keeps the player's own keys and buttons, and the Hook takes the next free one (review fix).
+2. Reach 200 units (about 12 tiles). A tap zips at 380 a second. A hold swings on a 96 unit rope. Letting go keeps the swing speed times 1.15, with a soft drag so she does not glide forever.
+3. Ten rings in today's hollow, as a first try. The hollow is rebuilt around the hook in 0.15.0. Nothing the route or the keepsakes need sits only behind the hook.
+4. Rings are dim ember iron. Only the aimed ring brightens, with a small arrow over it.
+5. The yank deals 2 and stuns 2 s, on every foe kind. The same foe rests 4 s before it can be yanked again (review fix: no endless stun). On the rope, weapons, abilities and the roll do nothing.
+6. Wren's hang and throw reuse pictures from her sheet, tilted along the rope up to 50 degrees. No new render.
+7. A trip starts with the sword in the first slot and the second empty. An old trip with the whip carries on with the sword.
+8. The plain rope look is called Hemp. Then Ember, Moss, Plum and Frost rope. Plum is the darkest and reads least on the night sky.
+9. "Hook 10 times" took the whip tip goal's place. Hooks give no XP, as tips gave none. Records gains Hook catches. No new achievement.
+10. The Menu freezes the hook mid-swing. Any other panel, the title card, Head home and the next run let go.
+11. How to play lost stray blank lines that Windows line endings drew.
+12. Version 0.14.0, a minor (G6.11).
+
 - v0.13.0 (2026-12-16), gear tiers (BC: "Gear tiers", idea 4, his go to grow the release list): four Fine items join the gear the hollow hands out, Moth Dagger, Stone Maul, Star Shards and Frost Bomb (tier 2, stats unchanged). Better loot on later runs: foes drop only plain gear on run 1, then Fine gear at 45 percent of rolls on run 2 and 60 percent from run 3 (`fine_odds` in the new `tiers` block of `data/items.json`). The secret chest always gives the best tier it can, so a Fine item from the first trip. Pip's cart can stock Fine gear from run 1. Fine gear shows the word Fine in moonlit blue in the prompt, the pickup note, the cart and the swap panel, and a stronger blue glow on the ground. Gear found counts 14. Pip's greeting wraps so the cart fits upright. `--tiers` bot.
 
 ### Judgment calls in v0.13.0 (for BC)
@@ -83,9 +100,11 @@ Updated 2026-12-16. BC decides the order. Pick ideas by number.
 
 ## Now
 
+- BC plays v0.14.0: does the zip and the swing feel quick and fun? Is the reach right? Do the rings read on a phone? Is Use on LB fine?
+- Next, from BC's picks (decision page https://bclark10121-cloud.github.io/bc-decisions/2026-12-16-home-by-dusk-hook-and-levels/): 0.15.0 the hollow rebuilt around the hook with high and low routes, lantern hook points (his first idea) and a fall that returns Wren to the last lit lantern. 0.16.0 level 2, and each door leads on to the next level. Then one level or one idea per release. A bell at the top (his second idea) comes later.
 - BC plays v0.13.0: do Fine items turn up often enough on later runs, and does the blue read on a phone? Is the glow too quiet?
 - Rare (tier 3) items for later: named and coloured in the data, none released. Waits for BC's go. When it ships, `_roll_item`'s random path must learn to pick tier 3 (today only `best` or a fallback reaches it).
-- BC plays v0.12.0: the level and its looks, today's goals, the percent found and the stars. Does level 10 take about two hours? Do the trails and whip colours fit the mood?
+- BC plays v0.12.0: the level and its looks, today's goals, the percent found and the stars. Does level 10 take about two hours? Do the trails and the colours (rope colours since v0.14.0) fit the mood?
 - BC played v0.11.0 (2026-12-16): "moves much better now". The walk, the planted feet and the whip at the belt stay.
 - G4.17 score and best is BC's pick (Opt in the rollout table). Not built.
 - More looks for later levels: start screen scenes (G4.20 lists them), more trails, a lantern glow. Idea 14 (outfits) needs a new render of every frame.
@@ -104,7 +123,7 @@ Updated 2026-12-16. BC decides the order. Pick ideas by number.
 
 ## Asked for by BC, not built yet
 
-- More levels after the feel is tuned. One level until then.
+- More levels that go up and down, built around the hook (BC's go 2026-12-16). Planned: 0.15.0 the hollow rebuilt, 0.16.0 level 2.
 - Suno music, optional (BC, 2026-11-16, waits on G8.7). The three dark CC0 tracks fit the mood and stay. Use Suno only for a mood BC asks for after listening, or for the second biome (idea 13).
 - Combat mode, merged from game idea N27 (BC, 2026-11-19, 2:27 PM: "merge these 2 ideas together"). An opt-in mode picked at the start of a trip. The default game stays as it is, with no bosses and no dying. Combat mode plays like Dead Cells made easier: foes that fight back, a boss at the end of the biome with a checkpoint at its door, checkpoints between biomes, extra healing, clear warnings before attacks and part of the coins kept when a run fails. Keepsakes are never lost. Reuses Wren, the whip, the moves and the rooms. Pairs with ideas 10, 12 and 13. Design notes: N27 in `IDEAS_BACKLOG.md`. Size L. Waits on the standards catch-up. Open for BC: what a failed run costs, and whether the mode is open from the start or after the first trip home.
 
@@ -183,6 +202,7 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 - 2026-11-16: the phone test page holds 60 frames a second at all three qualities on BC's Z Fold 8. Stage 3A ships as v0.6.0, plus a live 3D test in the real level before deciding on 3B.
 - 2026-12-15: BC reopened the game: "I dont like the motion of the character." A five agent review followed (motion, live 3D, gameplay, standards, research). BC: "Yes, motion first". v0.11.0 is the motion release. G4.18 to G4.20 move to v0.12.0 (override 6).
 - 2026-12-16: BC on v0.11.0: "moves much better now". Then "Yes, start 0.12.0": completion and stars, daily goals and the player level.
+- 2026-12-16: BC after v0.13.0: "I want to add more levels to this game, add areas to jump and down instead of it just being a left to right level." A roll and a grappling hook to get around fast and reach higher areas, better level designs around that, and "Remove the whip, dont lik it currently." His decision page picks the same day: pull then hold to swing, glowing hook points, keep the roll as it is, the sword and the hook yanks foes, rope colours, high and low routes, each door leads on, a fall returns to the last lit lantern, first idea lantern hook points, second idea a bell at the top. v0.14.0 is the hook and the whip out.
 - 2026-12-16: BC picked "Gear tiers" for v0.13.0, from "a few better items in the drops, so loot gets better as you go". His go to grow the release list by four Fine items.
 - 2026-11-19, 2:27 PM: "merge these 2 ideas together". Game idea N27 (Dead Cells, made easier) joins Home by Dusk as an opt-in combat mode with bosses. The default game keeps no bosses and no dying.
 
