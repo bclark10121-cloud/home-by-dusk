@@ -1,8 +1,23 @@
 # Home by Dusk: backlog
 
-Updated 2026-12-15. BC decides the order. Pick ideas by number.
+Updated 2026-12-16. BC decides the order. Pick ideas by number.
 
 ## Done
+
+- v0.12.0 (2026-12-16), the progress release (BC: "Yes, start 0.12.0"), the three standards override 6 moved here: G4.20 a player level from normal play (level 10 at 3000 XP, about two hours) with nine looks, one a level (four colours for the Leather Whip, five trails behind Wren), picked in Looks, a new Menu item. G4.19 three daily goals from a list of 15, seeded by the date, 40 coins for all three, no streak. G4.18 the percent found (overall, The Dusk Hollow, gear) on the Menu, Records and the slot list, and three stars for the hollow (the door, all six keepsakes, the secret). Old slots get the XP their records earned, once and quietly (a save flag, xpv, stops a new slot farming it: the G7.14 review's must-fix). Records is the game's own page now. `data/progress.json`, `scripts/progress.gd`, `scripts/looks.gd`, `tests/progress_check.gd`, `tests/looks_check.gd`, `--progress`, `tests/saves/v2.json`.
+
+### Judgment calls in v0.12.0 (for BC)
+
+1. Stars for the hollow. The standards table did not ask this game for stars, but the hollow is a level, so it has three. No timer.
+2. The looks are whip colours and trails. Wren is a picture made from a 3D model, so a hat or an outfit would need a new render of every frame.
+3. All three goals pay 40 coins, half the cheapest item on Pip's cart (80).
+4. Hits on the practice dummy count toward the combo and whip tip goals, as they already count toward the best combo.
+5. A trip home gives XP only after the door on that trip, so Head home cannot be pressed for XP.
+6. Gear Wren put down herself does not count toward Pick up 3 pieces of gear.
+7. A cup of tea at Pip's cart counts as a buy.
+8. Stars read as words (2 of 3 stars). The game's font has no star symbol.
+9. The level curve is an estimate from the hollow's foes, coins and run length, not timed in real play.
+10. Version 0.12.0, a minor (G6.11).
 
 - v0.11.0 (2026-12-15), the motion release (BC: "I dont like the motion of the character", then "Yes, motion first"): a walk from Meshy's Walking clip (below 40 units a second, run above 50), walk and run played from their measured stride so the feet stay planted (run stride widened to 44.5, walk 17.5), a 4 frame start that no longer tips her over, a 5 frame turn, a 12 frame idle, a 5 frame top of the jump, a softer stop, a spring lean, the skid tied to the slide, the squash on the physics tick, a camera look-ahead that eases with speed, the whip at her belt while she moves. Fixes: wall push flicker, push-off replayed mid turn, one frame of run after a climb. Kit 1.31.0: Credits in Settings, the Android vibrate permission, the browser save warning (E6.8), warm draws (E2.6). Sprites now render with the Blender 5.3 app on Windows (`blender --background --python tools/wren/render_sprites.py -- --out <folder>`). 147 hero frames.
 
@@ -53,8 +68,10 @@ Updated 2026-12-15. BC decides the order. Pick ideas by number.
 
 ## Now
 
-- BC plays v0.11.0 and says how Wren moves now: the walk, the run and her feet, set-off, turn, stop, the whip at her belt and the camera.
-- Next release, v0.12.0 (override 6): G4.18 completion and stars, G4.19 daily goals and G4.20 player level. G4.17 score is BC's pick (Opt).
+- BC plays v0.12.0: the level and its looks, today's goals, the percent found and the stars. Does level 10 take about two hours? Do the trails and whip colours fit the mood?
+- BC played v0.11.0 (2026-12-16): "moves much better now". The walk, the planted feet and the whip at the belt stay.
+- G4.17 score and best is BC's pick (Opt in the rollout table). Not built.
+- More looks for later levels: start screen scenes (G4.20 lists them), more trails, a lantern glow. Idea 14 (outfits) needs a new render of every frame.
 - Motion, next steps from the 2026-12-15 review, for BC to pick:
   - A re-render with Wren turned a little toward the camera, so her face shows in the run (today the run shows a three-quarter back view). BC looks before it ships.
   - The jump take-off: a softer first jump picture so leaving the ground mid-run does not tip her 14 degrees in one frame.
@@ -147,6 +164,7 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 - 2026-11-16: build stage 2 of the motion plan as v0.5.0. A tip hit deals 6 in place of 4.
 - 2026-11-16: the phone test page holds 60 frames a second at all three qualities on BC's Z Fold 8. Stage 3A ships as v0.6.0, plus a live 3D test in the real level before deciding on 3B.
 - 2026-12-15: BC reopened the game: "I dont like the motion of the character." A five agent review followed (motion, live 3D, gameplay, standards, research). BC: "Yes, motion first". v0.11.0 is the motion release. G4.18 to G4.20 move to v0.12.0 (override 6).
+- 2026-12-16: BC on v0.11.0: "moves much better now". Then "Yes, start 0.12.0": completion and stars, daily goals and the player level.
 - 2026-11-19, 2:27 PM: "merge these 2 ideas together". Game idea N27 (Dead Cells, made easier) joins Home by Dusk as an opt-in combat mode with bosses. The default game keeps no bosses and no dying.
 
 ## v0.7.0 (2026-11-17, Release 6)
