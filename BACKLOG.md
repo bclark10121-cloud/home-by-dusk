@@ -4,6 +4,21 @@ Updated 2026-12-16. BC decides the order. Pick ideas by number.
 
 ## Done
 
+- v0.13.0 (2026-12-16), gear tiers (BC: "Gear tiers", idea 4, his go to grow the release list): four Fine items join the gear the hollow hands out, Moth Dagger, Stone Maul, Star Shards and Frost Bomb (tier 2, stats unchanged). Better loot on later runs: foes drop only plain gear on run 1, then Fine gear at 45 percent of rolls on run 2 and 60 percent from run 3 (`fine_odds` in the new `tiers` block of `data/items.json`). The secret chest always gives the best tier it can, so a Fine item from the first trip. Pip's cart can stock Fine gear from run 1. Fine gear shows the word Fine in moonlit blue in the prompt, the pickup note, the cart and the swap panel, and a stronger blue glow on the ground. Gear found counts 14. Pip's greeting wraps so the cart fits upright. `--tiers` bot.
+
+### Judgment calls in v0.13.0 (for BC)
+
+1. The four items are the tier 2 step of a dagger, hammer, knives and bomb the hollow already hands out.
+2. Odds 15 percent on run 1 (only the cart rolls then, so a Fine item is on sale about half the time), 45 on run 2, 60 from run 3. Data only. The fresh review found 0.3 on run 1 put a Fine item in the cart three times in four.
+3. Foes give only plain gear on run 1. The secret chest is the first trip's Fine reward.
+4. Pip's cart can sell Fine gear from run 1.
+5. Fine is tier 2. Rare is named for tier 3 in pale violet, for later.
+6. A cool moonlit blue and a quiet glow, to fit the mood.
+7. The prompt and the note take the blue on the whole line. The cart and the swap panel colour only the name.
+8. The swap panel's slot buttons show "Fine ..." too.
+9. Pip's greeting wraps: upright, it pushed the Buy buttons off the screen.
+10. Version 0.13.0, a minor (G6.11).
+
 - v0.12.0 (2026-12-16), the progress release (BC: "Yes, start 0.12.0"), the three standards override 6 moved here: G4.20 a player level from normal play (level 10 at 3000 XP, about two hours) with nine looks, one a level (four colours for the Leather Whip, five trails behind Wren), picked in Looks, a new Menu item. G4.19 three daily goals from a list of 15, seeded by the date, 40 coins for all three, no streak. G4.18 the percent found (overall, The Dusk Hollow, gear) on the Menu, Records and the slot list, and three stars for the hollow (the door, all six keepsakes, the secret). Old slots get the XP their records earned, once and quietly (a save flag, xpv, stops a new slot farming it: the G7.14 review's must-fix). Records is the game's own page now. `data/progress.json`, `scripts/progress.gd`, `scripts/looks.gd`, `tests/progress_check.gd`, `tests/looks_check.gd`, `--progress`, `tests/saves/v2.json`.
 
 ### Judgment calls in v0.12.0 (for BC)
@@ -68,6 +83,8 @@ Updated 2026-12-16. BC decides the order. Pick ideas by number.
 
 ## Now
 
+- BC plays v0.13.0: do Fine items turn up often enough on later runs, and does the blue read on a phone? Is the glow too quiet?
+- Rare (tier 3) items for later: named and coloured in the data, none released. Waits for BC's go. When it ships, `_roll_item`'s random path must learn to pick tier 3 (today only `best` or a fallback reaches it).
 - BC plays v0.12.0: the level and its looks, today's goals, the percent found and the stars. Does level 10 take about two hours? Do the trails and whip colours fit the mood?
 - BC played v0.11.0 (2026-12-16): "moves much better now". The walk, the planted feet and the whip at the belt stay.
 - G4.17 score and best is BC's pick (Opt in the rollout table). Not built.
@@ -77,8 +94,9 @@ Updated 2026-12-16. BC decides the order. Pick ideas by number.
   - The jump take-off: a softer first jump picture so leaving the ground mid-run does not tip her 14 degrees in one frame.
   - A live scarf tail: needs a model with the tail as its own part (a Meshy re-rig or an edit), then piece C's scarf code turns on by itself.
   - Hold stage 3B (Wren drawn live in 3D). The review found it would not fix motion by itself: the missing clips (roll, climb, strikes) are the gap either way, and the model is twice the hero budget.
-- Gameplay, from the 2026-12-15 review (ranked by the review): idea 4 gear tiers (starting with 2 or 3 tier 2 items in the release list, needs BC's go), idea 10 elite foes, and the ambient sound for the hollow (Later). Loot never gets better today: drops roll 4 weapons and 4 abilities, all tier 1, and at most 2 foe drops a run.
+- Gameplay, from the 2026-12-15 review (ranked by the review): idea 4 gear tiers (done in v0.13.0), idea 10 elite foes, and the ambient sound for the hollow (Later). Loot never gets better today: drops roll 4 weapons and 4 abilities, all tier 1, and at most 2 foe drops a run.
 - Tests to add: `--moves` checks the walk and run band and that playback matches the stride at a set speed. A test run with a pretend `scarf` key.
+- `upgrade_test.py` on the Windows PC (v0.12.0): the kit helper `serve()` in `tests/common/webkit.py` waits a fixed 1 s for its web server. It failed twice with ERR_CONNECTION_REFUSED and passed through a wrapper that waits until the server answers. A kit fix needs BC's yes (G0.13).
 - `tests/combat_test.py` on the Windows PC: "slash3 played through its recovery" and "a roll still cuts a strike short" fail in 2 of 3 runs on the live v0.10.0 build too (the test browser draws 15 frames a second, so its timed button presses bunch up). A headless probe at 60 and 45 ticks a second shows the combo and the roll cancel work the same in v0.10.0 and v0.11.0. Make those two checks wait on the game state instead of fixed times. v0.11.0 already fixed the first check's timing: the test places Wren on the dummy spot again after she turns.
 - Playtest sweep results (BC, 2026-11-19): Good: live 3D Wren belongs in the painting, the moves, whip in hand, tip bonus, music, painted art, jump height, run speed and strike timings, speed on a real phone, the upright view. Needs work (details asked): whip feel (reach, wind-up, hold to repeat, crack), run lean and dust at full speed (v0.11.0 changed the lean), other weapons stiff or hit pause length.
 - Keep the dark, spooky mood in everything new (BC, 2026-11-15).
@@ -165,6 +183,7 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 - 2026-11-16: the phone test page holds 60 frames a second at all three qualities on BC's Z Fold 8. Stage 3A ships as v0.6.0, plus a live 3D test in the real level before deciding on 3B.
 - 2026-12-15: BC reopened the game: "I dont like the motion of the character." A five agent review followed (motion, live 3D, gameplay, standards, research). BC: "Yes, motion first". v0.11.0 is the motion release. G4.18 to G4.20 move to v0.12.0 (override 6).
 - 2026-12-16: BC on v0.11.0: "moves much better now". Then "Yes, start 0.12.0": completion and stars, daily goals and the player level.
+- 2026-12-16: BC picked "Gear tiers" for v0.13.0, from "a few better items in the drops, so loot gets better as you go". His go to grow the release list by four Fine items.
 - 2026-11-19, 2:27 PM: "merge these 2 ideas together". Game idea N27 (Dead Cells, made easier) joins Home by Dusk as an opt-in combat mode with bosses. The default game keeps no bosses and no dying.
 
 ## v0.7.0 (2026-11-17, Release 6)
