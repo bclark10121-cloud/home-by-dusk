@@ -1,8 +1,22 @@
 # Home by Dusk: backlog
 
-Updated 2026-11-18. BC decides the order. Pick ideas by number.
+Updated 2026-12-15. BC decides the order. Pick ideas by number.
 
 ## Done
+
+- v0.11.0 (2026-12-15), the motion release (BC: "I dont like the motion of the character", then "Yes, motion first"): a walk from Meshy's Walking clip (below 40 units a second, run above 50), walk and run played from their measured stride so the feet stay planted (run stride widened to 44.5, walk 17.5), a 4 frame start that no longer tips her over, a 5 frame turn, a 12 frame idle, a 5 frame top of the jump, a softer stop, a spring lean, the skid tied to the slide, the squash on the physics tick, a camera look-ahead that eases with speed, the whip at her belt while she moves. Fixes: wall push flicker, push-off replayed mid turn, one frame of run after a climb. Kit 1.31.0: Credits in Settings, the Android vibrate permission, the browser save warning (E6.8), warm draws (E2.6). Sprites now render with the Blender 5.3 app on Windows (`blender --background --python tools/wren/render_sprites.py -- --out <folder>`). 147 hero frames.
+
+### Judgment calls in v0.11.0 (for BC)
+
+1. Walk below 40 units a second, run above 50, keep the gait in between.
+2. Longer run strides (legs swing further) and a run that plays up to 1.75 times faster, so the feet keep up at 140.
+3. The scarf tail stays painted: it is part of the one mesh with nothing under it. The live scarf code waits, inert, for a model with a separate tail.
+4. At her belt the whip draws behind her body, so at full speed only the coil's edge and a short tail show.
+5. At rest the camera centres on Wren (it used to look 26 units ahead of her facing).
+6. Leaving the ground mid-run still tips her up to about 14 degrees in one frame (the jump art). Backlog.
+7. The Credits screen joins now (kit 1.30.0 asks every game at its next release).
+8. The Game Shelf picture is a new screenshot of the spot BC picked on 2026-11-17.
+9. Version 0.11.0, a minor (G6.11).
 
 - v0.10.0 (2026-11-19): Godot 4.7.2, kit 1.18.0, G6.20 (no 60 cap, frame check `--fixed-fps <hz> -- --frames --hz=<hz>`, Show frame rate), full screen by default in the browser, G6.21 wide check. Fixed the whip grip dipping into the floor in a roll. BC's Needs work (whip feel, run lean and dust, other weapons) waits for his details.
 
@@ -39,23 +53,19 @@ Updated 2026-11-18. BC decides the order. Pick ideas by number.
 
 ## Now
 
-- Staged for the next release (BC, 2026-11-19, 10:32 PM): full screen by default in the browser (G5.11, standards 19b). Pull kit 1.17.0 with `sync_common.sh`: the game goes full screen on the first tap, click or key press, and remembers when the player turns it off. Test: `tests/common` browser run, first click sets full screen. Also take G6.20 (120 frames a second) at the same release.
-- Playtest sweep results (BC, 2026-11-19, 8:59 PM):
-  - Good: live 3D Wren belongs in the painting (stage 3B can go next), the new moves, whip in hand, tip bonus, the three music tracks, painted art, jump height, run speed and strike timings, speed on a real phone, the upright view.
-  - Needs work (details asked): whip feel (reach, wind-up, hold to repeat, crack), run lean and dust at full speed, other weapons stiff or hit pause length.
-  - All judgment calls from v0.7.0, v0.8.0 and v0.9.0 confirmed.
-- BC's three Result lines from the live 3D test in the hollow (v0.6.0) and his look: does live Wren belong in the painting? They decide whether stage 3B (Wren drawn live in the game) comes next. The phone test page gave 60 frames a second at High, Medium and Low on his Z Fold 8 (BC, 2026-11-16).
-- BC's look at the new moves: start, stop, turn, take-off, top of the jump, fall and landing.
-- BC's feel pass on the whip: reach (4 tiles), wind-up speed, hold to repeat and the crack sound.
-- BC's look at the whip in hand (v0.5.0): the coil, the tail, the belt during sword swings and the painted leather. Too lively, too still, too long or too short?
-- BC's feel pass on the tip bonus (6 in place of 4, the last quarter of the reach) and the 0.1 s button memory.
-- BC's look at the new run, lean and dust at full speed.
-- BC's pass on the other strikes: which weapons still feel stiff, and whether the hit pause is the right length.
-- BC's listen to the three dark music tracks. Swap any by naming the mood you want.
+- BC plays v0.11.0 and says how Wren moves now: the walk, the run and her feet, set-off, turn, stop, the whip at her belt and the camera.
+- Next release, v0.12.0 (override 6): G4.18 completion and stars, G4.19 daily goals and G4.20 player level. G4.17 score is BC's pick (Opt).
+- Motion, next steps from the 2026-12-15 review, for BC to pick:
+  - A re-render with Wren turned a little toward the camera, so her face shows in the run (today the run shows a three-quarter back view). BC looks before it ships.
+  - The jump take-off: a softer first jump picture so leaving the ground mid-run does not tip her 14 degrees in one frame.
+  - A live scarf tail: needs a model with the tail as its own part (a Meshy re-rig or an edit), then piece C's scarf code turns on by itself.
+  - Hold stage 3B (Wren drawn live in 3D). The review found it would not fix motion by itself: the missing clips (roll, climb, strikes) are the gap either way, and the model is twice the hero budget.
+- Gameplay, from the 2026-12-15 review (ranked by the review): idea 4 gear tiers (starting with 2 or 3 tier 2 items in the release list, needs BC's go), idea 10 elite foes, and the ambient sound for the hollow (Later). Loot never gets better today: drops roll 4 weapons and 4 abilities, all tier 1, and at most 2 foe drops a run.
+- Tests to add: `--moves` checks the walk and run band and that playback matches the stride at a set speed. A test run with a pretend `scarf` key.
+- `tests/combat_test.py` on the Windows PC: "slash3 played through its recovery" and "a roll still cuts a strike short" fail in 2 of 3 runs on the live v0.10.0 build too (the test browser draws 15 frames a second, so its timed button presses bunch up). A headless probe at 60 and 45 ticks a second shows the combo and the roll cancel work the same in v0.10.0 and v0.11.0. Make those two checks wait on the game state instead of fixed times. v0.11.0 already fixed the first check's timing: the test places Wren on the dummy spot again after she turns.
+- Playtest sweep results (BC, 2026-11-19): Good: live 3D Wren belongs in the painting, the moves, whip in hand, tip bonus, music, painted art, jump height, run speed and strike timings, speed on a real phone, the upright view. Needs work (details asked): whip feel (reach, wind-up, hold to repeat, crack), run lean and dust at full speed (v0.11.0 changed the lean), other weapons stiff or hit pause length.
 - Keep the dark, spooky mood in everything new (BC, 2026-11-15).
-- BC's look pass on the painted art: anything that reads wrong, too dark, too busy or too soft.
-- BC's feel pass on jump height, run speed, starts and stops and the strike timings. The debug Feel tools switch them live.
-- A speed check on a real phone. The HD art is heavier to draw than the pixel art was.
+- A speed check on a real phone with the 147 frame sheet.
 
 ## Asked for by BC, not built yet
 
@@ -136,6 +146,7 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 - 2026-11-15: keep the first releases to a small first level and limited weapons until the gameplay is in order. Keep every Gemini picture in the handoff zip for later use. Make only one of each element in Meshy per release.
 - 2026-11-16: build stage 2 of the motion plan as v0.5.0. A tip hit deals 6 in place of 4.
 - 2026-11-16: the phone test page holds 60 frames a second at all three qualities on BC's Z Fold 8. Stage 3A ships as v0.6.0, plus a live 3D test in the real level before deciding on 3B.
+- 2026-12-15: BC reopened the game: "I dont like the motion of the character." A five agent review followed (motion, live 3D, gameplay, standards, research). BC: "Yes, motion first". v0.11.0 is the motion release. G4.18 to G4.20 move to v0.12.0 (override 6).
 - 2026-11-19, 2:27 PM: "merge these 2 ideas together". Game idea N27 (Dead Cells, made easier) joins Home by Dusk as an opt-in combat mode with bosses. The default game keeps no bosses and no dying.
 
 ## v0.7.0 (2026-11-17, Release 6)
