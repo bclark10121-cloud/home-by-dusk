@@ -4,6 +4,27 @@ Updated 2026-12-16. BC decides the order. Pick ideas by number.
 
 ## Done
 
+- v0.16.0 (2026-12-16), each door leads on and the Bell Ruins (BC: "Yes, start 0.16.0", then his pick Bell ruins for level 2, from his decision page pick "Each door leads on"). The door past Pip's cart now leads to the next level. Run 1 is the Dusk Hollow, run 2 the Bell Ruins, run 3 the hollow again. Going home starts the next trip in the hollow. The ruins are a broken stone chapel on a misty hill. Up the tower with the hook: rings hung on chains, beams and the bell chamber at the top with 12 coins. Down in the flooded cellars on foot: two coin chests, deep water to jump and a sealed cellar door with a secret chest. Four new keepsakes. The ruins have their own three stars. `--levels` bot, and `--route`, `--reach` and `--lanterns` take `--level=<id>`. Version 0.16.0, code 17.
+
+### Judgment calls in v0.16.0 (for BC)
+
+1. Level 2 is the Bell Ruins, 120 x 48 tiles, a little smaller than the hollow. A hill path outside, the chapel floor, the tower and the cellars under them.
+2. Run 1 plays the hollow, run 2 the ruins. With two levels the ruins' door leads back to the hollow as run 3, then round again. Going home starts run 1 in the hollow (BC's pick).
+3. Gear tiers still rise with the run number, so the loot rises with the levels. Nothing else changed in the gear.
+4. Up the tower needs the hook, as the canopy does. The cellars need no hook, so a slow player always gets through. The bell chamber is reached only from one ring.
+5. Four keepsakes in the ruins: the Shard of stained glass and the Faded bell ribbon up high, the Chapel candle stub and the Carved stone sparrow down low. The hollow keeps its six. "A Full Shelf" still means the hollow's six.
+6. Stars count per level. The ruins have three: their door, all four keepsakes, the sealed cellar door. The hollow's door star still counts runs, so old slots keep it.
+7. The bell hangs in the chamber with 12 coins around it. It does not ring yet: BC's bell idea (call Pip's cart there and show the level's secrets) comes later.
+8. Deep water in three cellar pits works as a chasm: a fall in wakes Wren under the last lantern she lit, for 10 energy. Each pit sits under a floor island, so no fall from above lands in water.
+9. The ruins play the hollow's music for now. A ruins track comes later.
+10. No cottage in the ruins. The lantern at the start is that level's home lantern.
+11. The secret chest in the ruins gives 40 coins and a Fine item. The two cellar chests give 25 coins each.
+12. New save field `doors` (doors gone through per level). A trip saved on run 2 continues in the ruins.
+13. The ruins art came from Gemini (`tools/nano_banana.py`, about $0.44). Its style block is written in the README but is not yet BC's approved style block (G8.6).
+14. One moth flits low in the tower, near the first ring. The bell chamber and the top beam stay calm.
+15. A Tester tools jump to the other level moves to that level's next run and counts no door, XP or star (review fix).
+16. Version 0.16.0, a minor (G6.11).
+
 - v0.15.0 (2026-12-16), the hollow rebuilt and lanterns (BC: "Yes, start 0.15.0", from his picks: high and low routes, back to the last lit lantern, lantern hook points). The Dusk Hollow is about three screens tall now. Past the fork stump the floor breaks into islands over holes. Up through the canopy is quick with the hook: branch ledges, rings and a high ledge with 12 coins only the hook reaches. Down through the roots needs no hook and holds more: two coin chests, the bow, three keepsakes, the secret nook and three chasms to jump. Stairs lead from the roots back up. Seven old iron lanterns hang along the way: hook one to light it. Fall into a chasm and Wren wakes under the last lantern she lit, for 10 energy (5 at Gentle, none at None). Every run starts with only the home lantern lit. `--reach` now searches hook moves (`CANOPY ok`, `ROOTS ok`), new `--lanterns` bot. Version 0.15.0, code 16.
 
 ### Judgment calls in v0.15.0 (for BC)
@@ -119,7 +140,8 @@ Updated 2026-12-16. BC decides the order. Pick ideas by number.
 ## Now
 
 - BC plays v0.15.0: is the canopy quick and fun with the hook? Are the roots a fair slow way? Do the lanterns read as hook points? Is 10 energy right for a fall?
-- Next, from BC's picks (decision page https://bclark10121-cloud.github.io/bc-decisions/2026-12-16-home-by-dusk-hook-and-levels/): 0.16.0 level 2, and each door leads on to the next level. Then one level or one idea per release. A bell at the top (his second idea) comes later.
+- BC plays v0.16.0: does the second level feel like a new place? Is the tower climb fun with the hook? Is the water clear as a place to fall? Does the run order (hollow, ruins, hollow) feel right?
+- Next, from BC's picks (decision page https://bclark10121-cloud.github.io/bc-decisions/2026-12-16-home-by-dusk-hook-and-levels/): a bell at the top of each level (ring it to call Pip's cart there and show that level's secrets for the trip), a ruins music track, level 3. One level or one idea per release.
 - A painted branch and trunk sheet from Gemini for the canopy (today drawn in code), when BC wants it.
 - `make_sounds.py` with numpy 2.5.5 rewrites the hook sounds with different bytes. Restore `hook_*.wav` from git after a full run.
 - From the 0.15.0 review, small and open: a Tester tools place jump during a fall's fade lets a foe hit her for the rest of the fade (keep her `still` while fading). The foe rule in `--reach` has no knockback margin. The foe numbers are copied into `main.gd` from `enemy.gd`: share them. A canopy-only player never sees the roll, double jump or foe signs, and a roots-only player never sees the drop sign. Head home during a fall's fade does nothing and says nothing. `lanterns.gd` runs every frame, also on the title card (E1.3).
@@ -145,7 +167,8 @@ Updated 2026-12-16. BC decides the order. Pick ideas by number.
 
 ## Asked for by BC, not built yet
 
-- More levels that go up and down, built around the hook (BC's go 2026-12-16). The hollow was rebuilt in 0.15.0. Next: 0.16.0 level 2.
+- More levels that go up and down, built around the hook (BC's go 2026-12-16). The hollow was rebuilt in 0.15.0. Level 2, the Bell Ruins, came in 0.16.0. Next: level 3 when BC picks its setting.
+- A bell at the top of each level (BC's decision page pick): ringing it calls Pip's cart there and shows that level's secrets for the trip. The ruins' bell is in place, not ringable yet.
 - Suno music, optional (BC, 2026-11-16, waits on G8.7). The three dark CC0 tracks fit the mood and stay. Use Suno only for a mood BC asks for after listening, or for the second biome (idea 13).
 - Combat mode, merged from game idea N27 (BC, 2026-11-19, 2:27 PM: "merge these 2 ideas together"). An opt-in mode picked at the start of a trip. The default game stays as it is, with no bosses and no dying. Combat mode plays like Dead Cells made easier: foes that fight back, a boss at the end of the biome with a checkpoint at its door, checkpoints between biomes, extra healing, clear warnings before attacks and part of the coins kept when a run fails. Keepsakes are never lost. Reuses Wren, the whip, the moves and the rooms. Pairs with ideas 10, 12 and 13. Design notes: N27 in `IDEAS_BACKLOG.md`. Size L. Waits on the standards catch-up. Open for BC: what a failed run costs, and whether the mode is open from the start or after the first trip home.
 
