@@ -4,6 +4,24 @@ Updated 2026-12-16. BC decides the order. Pick ideas by number.
 
 ## Done
 
+- v0.15.0 (2026-12-16), the hollow rebuilt and lanterns (BC: "Yes, start 0.15.0", from his picks: high and low routes, back to the last lit lantern, lantern hook points). The Dusk Hollow is about three screens tall now. Past the fork stump the floor breaks into islands over holes. Up through the canopy is quick with the hook: branch ledges, rings and a high ledge with 12 coins only the hook reaches. Down through the roots needs no hook and holds more: two coin chests, the bow, three keepsakes, the secret nook and three chasms to jump. Stairs lead from the roots back up. Seven old iron lanterns hang along the way: hook one to light it. Fall into a chasm and Wren wakes under the last lantern she lit, for 10 energy (5 at Gentle, none at None). Every run starts with only the home lantern lit. `--reach` now searches hook moves (`CANOPY ok`, `ROOTS ok`), new `--lanterns` bot. Version 0.15.0, code 16.
+
+### Judgment calls in v0.15.0 (for BC)
+
+1. The hollow is 128 x 46 tiles, about three screens tall. The cottage, the teaching stretch, Pip's cart and the door stay on the forest floor.
+2. The canopy is fast but needs the hook. Every gap there has a ledge or the floor under it, so a missed swing drops her lower, never into a chasm.
+3. The roots need no hook. A slow player always gets through, and the route test now walks through the roots.
+4. 15 rings and 7 lanterns: home, the teaching lantern, the canopy start, the roots start, before each other chasm and Pip's cart. No lantern in the middle of the canopy.
+5. Three things sit where only the hook reaches: the feather, the whistle and the knives. So all six keepsakes, and the keepsake star, need the hook.
+6. A fall costs 10 energy at Normal, 5 at Gentle and none at None, shown as a damage number. A fall that empties the energy walks her home straight from the dark.
+7. Lanterns go dark again each run and are not saved. A continued trip starts with only the home lantern lit.
+8. The hook-only ledge holds 12 coins now (3 before).
+9. The foe, roll and double jump signs moved into the roots. The fork sign tells both routes.
+10. The roots, the canopy trunks, the chasm mist and the lanterns are drawn in code. No new picture from Gemini. A painted branch sheet would read better later.
+11. The camera follows a long fall faster, at the rope's rate.
+12. Review fixes: 1 second of safety after a fall. Roots foes keep 5 tiles from where she wakes and 4 from a chasm, so the first roots stretch has no foe and the first stair holds three. A rock step on the fork stump. Title finishes a tired walk home first.
+13. Version 0.15.0, a minor (G6.11).
+
 - v0.14.0 (2026-12-16), the grappling hook and the whip out (BC's picks on the decision page: pull then hold to swing, glowing hook points, the roll as it is, the sword and a hook that yanks foes, rope colours). Hook on H, RB or a big touch button next to Jump. A tap zips Wren up to a glowing ring. A hold swings her under it, pumped with left and right, and letting go flings her on. Jump on the rope jumps off. With no ring near, the hook yanks a foe close and stuns it. Ten rings in the hollow and a high ledge with coins only the hook reaches. The whip is gone: a trip starts with the Rusty Sword and an empty second slot, old whip trips carry on with the sword, the four whip colours are rope colours, "Hook 10 times" replaces the whip tip goal and Records counts Hook catches. Use moved to LB. Version 0.14.0, code 15.
 
 ### Judgment calls in v0.14.0 (for BC)
@@ -100,8 +118,12 @@ Updated 2026-12-16. BC decides the order. Pick ideas by number.
 
 ## Now
 
+- BC plays v0.15.0: is the canopy quick and fun with the hook? Are the roots a fair slow way? Do the lanterns read as hook points? Is 10 energy right for a fall?
+- Next, from BC's picks (decision page https://bclark10121-cloud.github.io/bc-decisions/2026-12-16-home-by-dusk-hook-and-levels/): 0.16.0 level 2, and each door leads on to the next level. Then one level or one idea per release. A bell at the top (his second idea) comes later.
+- A painted branch and trunk sheet from Gemini for the canopy (today drawn in code), when BC wants it.
+- `make_sounds.py` with numpy 2.5.5 rewrites the hook sounds with different bytes. Restore `hook_*.wav` from git after a full run.
+- From the 0.15.0 review, small and open: a Tester tools place jump during a fall's fade lets a foe hit her for the rest of the fade (keep her `still` while fading). The foe rule in `--reach` has no knockback margin. The foe numbers are copied into `main.gd` from `enemy.gd`: share them. A canopy-only player never sees the roll, double jump or foe signs, and a roots-only player never sees the drop sign. Head home during a fall's fade does nothing and says nothing. `lanterns.gd` runs every frame, also on the title card (E1.3).
 - BC plays v0.14.0: does the zip and the swing feel quick and fun? Is the reach right? Do the rings read on a phone? Is Use on LB fine?
-- Next, from BC's picks (decision page https://bclark10121-cloud.github.io/bc-decisions/2026-12-16-home-by-dusk-hook-and-levels/): 0.15.0 the hollow rebuilt around the hook with high and low routes, lantern hook points (his first idea) and a fall that returns Wren to the last lit lantern. 0.16.0 level 2, and each door leads on to the next level. Then one level or one idea per release. A bell at the top (his second idea) comes later.
 - BC plays v0.13.0: do Fine items turn up often enough on later runs, and does the blue read on a phone? Is the glow too quiet?
 - Rare (tier 3) items for later: named and coloured in the data, none released. Waits for BC's go. When it ships, `_roll_item`'s random path must learn to pick tier 3 (today only `best` or a fallback reaches it).
 - BC plays v0.12.0: the level and its looks, today's goals, the percent found and the stars. Does level 10 take about two hours? Do the trails and the colours (rope colours since v0.14.0) fit the mood?
@@ -123,7 +145,7 @@ Updated 2026-12-16. BC decides the order. Pick ideas by number.
 
 ## Asked for by BC, not built yet
 
-- More levels that go up and down, built around the hook (BC's go 2026-12-16). Planned: 0.15.0 the hollow rebuilt, 0.16.0 level 2.
+- More levels that go up and down, built around the hook (BC's go 2026-12-16). The hollow was rebuilt in 0.15.0. Next: 0.16.0 level 2.
 - Suno music, optional (BC, 2026-11-16, waits on G8.7). The three dark CC0 tracks fit the mood and stay. Use Suno only for a mood BC asks for after listening, or for the second biome (idea 13).
 - Combat mode, merged from game idea N27 (BC, 2026-11-19, 2:27 PM: "merge these 2 ideas together"). An opt-in mode picked at the start of a trip. The default game stays as it is, with no bosses and no dying. Combat mode plays like Dead Cells made easier: foes that fight back, a boss at the end of the biome with a checkpoint at its door, checkpoints between biomes, extra healing, clear warnings before attacks and part of the coins kept when a run fails. Keepsakes are never lost. Reuses Wren, the whip, the moves and the rooms. Pairs with ideas 10, 12 and 13. Design notes: N27 in `IDEAS_BACKLOG.md`. Size L. Waits on the standards catch-up. Open for BC: what a failed run costs, and whether the mode is open from the start or after the first trip home.
 
