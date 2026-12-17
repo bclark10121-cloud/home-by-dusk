@@ -1,8 +1,26 @@
 # Home by Dusk: backlog
 
-Updated 2026-12-16. BC decides the order. Pick ideas by number.
+Updated 2026-12-17. BC decides the order. Pick ideas by number.
 
 ## Done
+
+- v0.17.0 (2026-12-17), the bell (BC: "The bell", his decision page pick "A bell at the top"). Each level has a bell at its highest point: on the hollow's hook-only ledge and in the ruins' bell chamber. Press Use by it or hit it to ring it. The first ring of a run calls Pip's cart up to the bell. The first ring in a level during a trip makes that level's unfound keepsakes and its secret wall shine for the rest of the trip, with small gold arrows at the screen edge for the ones off screen. `--bell` bot and `--belldemo` recording. Version 0.17.0, code 18.
+
+### Judgment calls in v0.17.0 (for BC)
+
+1. The hollow's bell sits on the hook-only ledge, its highest point. The ledge gained a step one row lower, so the bell and Pip's cart both fit. Only its ring reaches it, as before.
+2. The hollow bell reuses the ruins bell picture, a little smaller and in a greener bronze, between two mossy posts drawn in code. No new art.
+3. The ruins' bell chamber floor grew to the right so Pip fits by the bell. That opened a second way in from the first roof ridge. Both ways need the hook.
+4. Use or a hit rings it. A bomb or a thrown weapon rings it too. The hook does not. Rings are at least 1.5 s apart.
+5. Pip comes on the first ring of a run and stays by the bell for that run, with the same stock. The next run, Pip waits at the door again.
+6. "That level's secrets" means its unfound keepsakes and its secret wall. They shine for the rest of the trip, on later runs in that level too, and each goes out when found. Going home ends it.
+7. Gold arrows at the screen edge point to shining places off screen, at most six, never over the Menu or a panel.
+8. A trip that has not been through a door yet is not kept when you quit, so a bell rung on it is forgotten too, like its gear.
+9. No XP, goal or achievement for the bell.
+10. The toll is made in code: one low, soft bronze note with a long fade.
+11. New save field: the trip's rung bells.
+12. The Shelf card stays the canopy swing, with a fresh shot.
+13. Version 0.17.0, a minor (G6.11).
 
 - v0.16.0 (2026-12-16), each door leads on and the Bell Ruins (BC: "Yes, start 0.16.0", then his pick Bell ruins for level 2, from his decision page pick "Each door leads on"). The door past Pip's cart now leads to the next level. Run 1 is the Dusk Hollow, run 2 the Bell Ruins, run 3 the hollow again. Going home starts the next trip in the hollow. The ruins are a broken stone chapel on a misty hill. Up the tower with the hook: rings hung on chains, beams and the bell chamber at the top with 12 coins. Down in the flooded cellars on foot: two coin chests, deep water to jump and a sealed cellar door with a secret chest. Four new keepsakes. The ruins have their own three stars. `--levels` bot, and `--route`, `--reach` and `--lanterns` take `--level=<id>`. Version 0.16.0, code 17.
 
@@ -141,7 +159,9 @@ Updated 2026-12-16. BC decides the order. Pick ideas by number.
 
 - BC plays v0.15.0: is the canopy quick and fun with the hook? Are the roots a fair slow way? Do the lanterns read as hook points? Is 10 energy right for a fall?
 - BC plays v0.16.0: does the second level feel like a new place? Is the tower climb fun with the hook? Is the water clear as a place to fall? Does the run order (hollow, ruins, hollow) feel right?
-- Next, from BC's picks (decision page https://bclark10121-cloud.github.io/bc-decisions/2026-12-16-home-by-dusk-hook-and-levels/): a bell at the top of each level (ring it to call Pip's cart there and show that level's secrets for the trip), a ruins music track, level 3. One level or one idea per release.
+- BC plays v0.17.0: is the bell worth the climb? Does Pip coming up feel useful? Do the shining places and the edge arrows help without giving too much away?
+- Next, from BC's picks (decision page https://bclark10121-cloud.github.io/bc-decisions/2026-12-16-home-by-dusk-hook-and-levels/): a ruins music track, level 3. One level or one idea per release.
+- Found in v0.17.0, older than it: with touch on, the touch buttons stay drawn while the Menu bar is open (the HUD skips them only for full panels). Small, for a later release.
 - A painted branch and trunk sheet from Gemini for the canopy (today drawn in code), when BC wants it.
 - `make_sounds.py` with numpy 2.5.5 rewrites the hook sounds with different bytes. Restore `hook_*.wav` from git after a full run.
 - From the 0.15.0 review, small and open: a Tester tools place jump during a fall's fade lets a foe hit her for the rest of the fade (keep her `still` while fading). The foe rule in `--reach` has no knockback margin. The foe numbers are copied into `main.gd` from `enemy.gd`: share them. A canopy-only player never sees the roll, double jump or foe signs, and a roots-only player never sees the drop sign. Head home during a fall's fade does nothing and says nothing. `lanterns.gd` runs every frame, also on the title card (E1.3).
@@ -168,7 +188,6 @@ Updated 2026-12-16. BC decides the order. Pick ideas by number.
 ## Asked for by BC, not built yet
 
 - More levels that go up and down, built around the hook (BC's go 2026-12-16). The hollow was rebuilt in 0.15.0. Level 2, the Bell Ruins, came in 0.16.0. Next: level 3 when BC picks its setting.
-- A bell at the top of each level (BC's decision page pick): ringing it calls Pip's cart there and shows that level's secrets for the trip. The ruins' bell is in place, not ringable yet.
 - Suno music, optional (BC, 2026-11-16, waits on G8.7). The three dark CC0 tracks fit the mood and stay. Use Suno only for a mood BC asks for after listening, or for the second biome (idea 13).
 - Combat mode, merged from game idea N27 (BC, 2026-11-19, 2:27 PM: "merge these 2 ideas together"). An opt-in mode picked at the start of a trip. The default game stays as it is, with no bosses and no dying. Combat mode plays like Dead Cells made easier: foes that fight back, a boss at the end of the biome with a checkpoint at its door, checkpoints between biomes, extra healing, clear warnings before attacks and part of the coins kept when a run fails. Keepsakes are never lost. Reuses Wren, the whip, the moves and the rooms. Pairs with ideas 10, 12 and 13. Design notes: N27 in `IDEAS_BACKLOG.md`. Size L. Waits on the standards catch-up. Open for BC: what a failed run costs, and whether the mode is open from the start or after the first trip home.
 
@@ -248,6 +267,7 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 - 2026-12-15: BC reopened the game: "I dont like the motion of the character." A five agent review followed (motion, live 3D, gameplay, standards, research). BC: "Yes, motion first". v0.11.0 is the motion release. G4.18 to G4.20 move to v0.12.0 (override 6).
 - 2026-12-16: BC on v0.11.0: "moves much better now". Then "Yes, start 0.12.0": completion and stars, daily goals and the player level.
 - 2026-12-16: BC after v0.13.0: "I want to add more levels to this game, add areas to jump and down instead of it just being a left to right level." A roll and a grappling hook to get around fast and reach higher areas, better level designs around that, and "Remove the whip, dont lik it currently." His decision page picks the same day: pull then hold to swing, glowing hook points, keep the roll as it is, the sword and the hook yanks foes, rope colours, high and low routes, each door leads on, a fall returns to the last lit lantern, first idea lantern hook points, second idea a bell at the top. v0.14.0 is the hook and the whip out.
+- 2026-12-17: after v0.16.0 BC picked "The bell" as the next release: a bell at the top of each level that calls Pip's cart and shows the level's secrets for the trip. v0.17.0.
 - 2026-12-16: BC picked "Gear tiers" for v0.13.0, from "a few better items in the drops, so loot gets better as you go". His go to grow the release list by four Fine items.
 - 2026-11-19, 2:27 PM: "merge these 2 ideas together". Game idea N27 (Dead Cells, made easier) joins Home by Dusk as an opt-in combat mode with bosses. The default game keeps no bosses and no dying.
 
