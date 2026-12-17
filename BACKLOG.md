@@ -4,6 +4,19 @@ Updated 2026-12-17. BC decides the order. Pick ideas by number.
 
 ## Done
 
+- v0.18.0 (2026-12-17), ruins music (BC: "Ruins music"). The Bell Ruins play a track of their own: "Apocalypse" by Juhani Junkala, from the same CC0 pack as the other three (JRPG Pack 3: Evil), downloaded from OpenGameArt with BC's yes. Each level names its track in its data. The music crossfades at the door, Pip's cart keeps its tune. `audio_test.py` checks the ruins track, `--levels` checks the track follows the level. Version 0.18.0, code 19.
+
+### Judgment calls in v0.18.0 (for BC)
+
+1. The track is "Apocalypse", the slower of the pack's two unused tracks: held chords with few hits, for a chapel in ruins. "Ancient Evil Awakens", the other, is about as busy as the hollow's track. Picked by its measured pace, loudness and a picture of its sound, not by ear.
+2. Downloaded from OpenGameArt (12.7 MB zip, CC0) with BC's yes. No other game uses this pack.
+3. Made like the other three: -18 LUFS by a plain gain, 32 kHz, about 90 kbps. Its last 22 ms were trimmed so the loop has no click.
+4. Pip's cart keeps its own tune in the ruins too, at the door or by the bell.
+5. The music crossfades under the door's fade. The fade back now starts only after the level swap's long frame, so the first trip into the ruins (when the browser decodes the new track) still fades in fully.
+6. All four tracks load at the start. The browser decodes each one only when it first plays, so this costs almost no memory up front.
+7. The Settings About line now reads "Music from the Patch.gg library and OpenGameArt."
+8. Version 0.18.0, a minor (G6.11).
+
 - v0.17.0 (2026-12-17), the bell (BC: "The bell", his decision page pick "A bell at the top"). Each level has a bell at its highest point: on the hollow's hook-only ledge and in the ruins' bell chamber. Press Use by it or hit it to ring it. The first ring of a run calls Pip's cart up to the bell. The first ring in a level during a trip makes that level's unfound keepsakes and its secret wall shine for the rest of the trip, with small gold arrows at the screen edge for the ones off screen. `--bell` bot and `--belldemo` recording. Version 0.17.0, code 18.
 
 ### Judgment calls in v0.17.0 (for BC)
@@ -160,7 +173,8 @@ Updated 2026-12-17. BC decides the order. Pick ideas by number.
 - BC plays v0.15.0: is the canopy quick and fun with the hook? Are the roots a fair slow way? Do the lanterns read as hook points? Is 10 energy right for a fall?
 - BC plays v0.16.0: does the second level feel like a new place? Is the tower climb fun with the hook? Is the water clear as a place to fall? Does the run order (hollow, ruins, hollow) feel right?
 - BC plays v0.17.0: is the bell worth the climb? Does Pip coming up feel useful? Do the shining places and the edge arrows help without giving too much away?
-- Next, from BC's picks (decision page https://bclark10121-cloud.github.io/bc-decisions/2026-12-16-home-by-dusk-hook-and-levels/): a ruins music track, level 3. One level or one idea per release.
+- BC listens to v0.18.0: does "Apocalypse" fit the ruins, or should "Ancient Evil Awakens" (the pack's other unused track) play there?
+- Next, from BC's picks (decision page https://bclark10121-cloud.github.io/bc-decisions/2026-12-16-home-by-dusk-hook-and-levels/): level 3, when BC picks its setting. One level or one idea per release.
 - Found in v0.17.0, older than it: with touch on, the touch buttons stay drawn while the Menu bar is open (the HUD skips them only for full panels). Small, for a later release.
 - A painted branch and trunk sheet from Gemini for the canopy (today drawn in code), when BC wants it.
 - `make_sounds.py` with numpy 2.5.5 rewrites the hook sounds with different bytes. Restore `hook_*.wav` from git after a full run.
@@ -267,6 +281,7 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 - 2026-12-15: BC reopened the game: "I dont like the motion of the character." A five agent review followed (motion, live 3D, gameplay, standards, research). BC: "Yes, motion first". v0.11.0 is the motion release. G4.18 to G4.20 move to v0.12.0 (override 6).
 - 2026-12-16: BC on v0.11.0: "moves much better now". Then "Yes, start 0.12.0": completion and stars, daily goals and the player level.
 - 2026-12-16: BC after v0.13.0: "I want to add more levels to this game, add areas to jump and down instead of it just being a left to right level." A roll and a grappling hook to get around fast and reach higher areas, better level designs around that, and "Remove the whip, dont lik it currently." His decision page picks the same day: pull then hold to swing, glowing hook points, keep the roll as it is, the sword and the hook yanks foes, rope colours, high and low routes, each door leads on, a fall returns to the last lit lantern, first idea lantern hook points, second idea a bell at the top. v0.14.0 is the hook and the whip out.
+- 2026-12-17: after v0.17.0 BC picked "Ruins music". He said yes to downloading JRPG Music Pack #3 [Evil] (12.7 MB, CC0, OpenGameArt) and left the track pick to the game chat. v0.18.0.
 - 2026-12-17: after v0.16.0 BC picked "The bell" as the next release: a bell at the top of each level that calls Pip's cart and shows the level's secrets for the trip. v0.17.0.
 - 2026-12-16: BC picked "Gear tiers" for v0.13.0, from "a few better items in the drops, so loot gets better as you go". His go to grow the release list by four Fine items.
 - 2026-11-19, 2:27 PM: "merge these 2 ideas together". Game idea N27 (Dead Cells, made easier) joins Home by Dusk as an opt-in combat mode with bosses. The default game keeps no bosses and no dying.
