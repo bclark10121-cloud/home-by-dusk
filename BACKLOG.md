@@ -4,6 +4,18 @@ Updated 2026-12-17. BC decides the order. Pick ideas by number.
 
 ## Done
 
+- v0.19.1 (2026-12-18), landscape only (BC: "Yes, as listed" in the orientation review of every Shelf game, override 7, then "Yes, start 0.19.1"). The game plays sideways only. On Android it turns between the two sideways ways. A tall browser or desktop window shows a "Turn your device sideways to play" card, and mid-trip the game pauses with the Menu open. Kit 1.33.0 (was 1.31.0). Version 0.19.1, code 21.
+
+### Judgment calls in v0.19.1 (for BC)
+
+1. Mid-trip, a turn to tall opens the Menu, so turning back wide finds the game paused with Resume ready. On the start screen, the slot list or an open panel, the card shows alone.
+2. The card uses the kit's own words: "Turn your device sideways to play".
+3. On Android the game turns between the two sideways ways and follows your rotation lock.
+4. The upright layouts stay in the code, unused, for now. Their removal is in the backlog.
+5. The kit went from 1.31.0 to 1.33.0. 1.32.0 only adds an option this game does not use.
+6. Version 0.19.1, a patch (G6.11).
+7. When the turn card shows, the game lets go of every finger on the screen. Turning back wide never leaves Wren walking or a button held.
+
 - v0.19.0 (2026-12-17), level 3 the Lighthouse Cliffs (BC's pick "Lighthouse cliffs" of four settings). A dark lighthouse on a sea cliff in fog. Up: hook up inside the tower and out its top window to the lamp gallery, then swing out along an old cargo line over the inlet, with two sea stacks under it. Down, no hook: the cliff stair to the sea caves and the shore at low tide, three tide pools, a rock stair up. The fog bell on the gallery lights the old lamp for the trip: a soft beam sweeps the fog. Four keepsakes, the smugglers' cove and three stars. Run 3 is the cliffs, run 4 the hollow. `--cliffsdemo`, `tests/saves/v4.json`, the lamp in `--bell`. Version 0.19.0, code 20.
 
 ### Judgment calls in v0.19.0 (for BC)
@@ -191,6 +203,8 @@ Updated 2026-12-17. BC decides the order. Pick ideas by number.
 
 ## Now
 
+- Since v0.19.1 the upright layouts (`hud.set_portrait()`, the upright `cam.limit_top`) are dead code: remove them in a later release.
+- Kit, for BC's yes (G0.13): `turn_card.gd` could set `PROCESS_MODE_ALWAYS` itself (every game that pauses on `shown(true)` needs it), and `sync_common.sh` on Windows deletes tracked `.uid` files and writes CRLF hashes into `common.lock`.
 - BC plays v0.15.0: is the canopy quick and fun with the hook? Are the roots a fair slow way? Do the lanterns read as hook points? Is 10 energy right for a fall?
 - BC plays v0.16.0: does the second level feel like a new place? Is the tower climb fun with the hook? Is the water clear as a place to fall? Does the run order (hollow, ruins, hollow) feel right?
 - BC plays v0.17.0: is the bell worth the climb? Does Pip coming up feel useful? Do the shining places and the edge arrows help without giving too much away?
