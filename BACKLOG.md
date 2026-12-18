@@ -4,6 +4,27 @@ Updated 2026-12-17. BC decides the order. Pick ideas by number.
 
 ## Done
 
+- v0.19.0 (2026-12-17), level 3 the Lighthouse Cliffs (BC's pick "Lighthouse cliffs" of four settings). A dark lighthouse on a sea cliff in fog. Up: hook up inside the tower and out its top window to the lamp gallery, then swing out along an old cargo line over the inlet, with two sea stacks under it. Down, no hook: the cliff stair to the sea caves and the shore at low tide, three tide pools, a rock stair up. The fog bell on the gallery lights the old lamp for the trip: a soft beam sweeps the fog. Four keepsakes, the smugglers' cove and three stars. Run 3 is the cliffs, run 4 the hollow. `--cliffsdemo`, `tests/saves/v4.json`, the lamp in `--bell`. Version 0.19.0, code 20.
+
+### Judgment calls in v0.19.0 (for BC)
+
+1. Level 3 is the Lighthouse Cliffs, 112 x 56 tiles, the tallest level so far.
+2. Run 3 plays the cliffs and run 4 the hollow again. Going home still starts in the hollow. A trip saved at run 3 in v0.18.0 was in the hollow: it goes on in the cliffs, from their start, with its gear.
+3. One ring through the tower's top window leads onto the lamp gallery. A strong swing back from the first ring on the cargo line can land you there too. Both need the hook, so the bell stays a reward for the climb.
+4. The high route ends on an old cargo line from the gallery down over the inlet. Two sea stacks stand under it, so a missed swing lands on rock or the shore, never in the sea.
+5. The low route needs no hook: the cliff stair, the sea caves, the shore at low tide and a rock stair up the far cliff. Three tide pools to jump. A fall wakes you under the last lantern you lit, as in the other levels.
+6. 13 rings, as the ruins have. My brief asked for 14 to 18. Every place and both routes work with 13, so I kept it.
+7. Ringing the fog bell lights the old lamp for the rest of the trip, on later runs in the cliffs too. A soft beam sweeps over the sea every 12 seconds. With Reduce motion it rests still. Looks only.
+8. The lamp room is drawn about 3.5 tiles wide, smaller than painted, so it fits under the top of the view.
+9. The fog bell reuses the ruins' bell picture in a sea green, on an iron arm. No new bell art.
+10. The cliffs play the hollow's music for now. A track of their own can come later.
+11. The Menu line uses short names: Hollow, Ruins, Cliffs. Records and the Journal keep the full names.
+12. The ruins' sign by Pip now says its door leads on to the Lighthouse Cliffs.
+13. Nine new pictures from Gemini, about $0.57 in all, kept in `art_src/gemini/`. The far headlands are drawn a little squashed so they do not tower over the scene.
+14. The keepsakes: Chip of the lamp lens and The keeper's spyglass up high, Whorled sea shell and Bottle with a rolled note down low. The secret is The smugglers' cove.
+15. The game page's third picture is now the lighthouse gallery with the lamp lit. The Game Shelf card stays the canopy swing, with a fresh shot.
+16. Version 0.19.0, a minor (G6.11).
+
 - v0.18.0 (2026-12-17), ruins music (BC: "Ruins music"). The Bell Ruins play a track of their own: "Apocalypse" by Juhani Junkala, from the same CC0 pack as the other three (JRPG Pack 3: Evil), downloaded from OpenGameArt with BC's yes. Each level names its track in its data. The music crossfades at the door, Pip's cart keeps its tune. `audio_test.py` checks the ruins track, `--levels` checks the track follows the level. Version 0.18.0, code 19.
 
 ### Judgment calls in v0.18.0 (for BC)
@@ -174,7 +195,10 @@ Updated 2026-12-17. BC decides the order. Pick ideas by number.
 - BC plays v0.16.0: does the second level feel like a new place? Is the tower climb fun with the hook? Is the water clear as a place to fall? Does the run order (hollow, ruins, hollow) feel right?
 - BC plays v0.17.0: is the bell worth the climb? Does Pip coming up feel useful? Do the shining places and the edge arrows help without giving too much away?
 - BC listens to v0.18.0: does "Apocalypse" fit the ruins, or should "Ancient Evil Awakens" (the pack's other unused track) play there?
-- Next, from BC's picks (decision page https://bclark10121-cloud.github.io/bc-decisions/2026-12-16-home-by-dusk-hook-and-levels/): level 3, when BC picks its setting. One level or one idea per release.
+- BC plays v0.19.0: is the lighthouse climb fun with the hook? Does the cargo line over the sea feel good? Is the low route through the caves fair? Is the lamp's beam worth the bell?
+- Next, from BC's picks (decision page https://bclark10121-cloud.github.io/bc-decisions/2026-12-16-home-by-dusk-hook-and-levels/): one level or one idea per release. Open picks: a cliffs track (the pack's last unused track, "Ancient Evil Awakens", or a new one), level 4 (the other three settings: a fen village on stilts, an old stone quarry, a moonlit orchard and mill), or a backlog idea.
+- From the 0.19.0 fake players (G7.15), all older than 0.19.0, for BC to pick: a reload (Title, reload, Continue) restarts the run, so every chest and resting coin pays again, the cove chest and the gallery coins too (the hacker's must fix: save which chests and coins a run has taken, or keep a continued trip from paying twice). An edited save or backup code can hand out gear outside the release list (`_apply_loaded_gear` checks only the kind). Head home during a door fade does nothing and says nothing (`_busy_t`). Upright, the long star note runs off the left edge over the Menu for about 3 s. Kit: pad focus slips from the slot list onto the title's Settings button (a kit fix needs BC's yes, G0.13). In headless Chrome a door's save lands about 4 s after the fade, so a reload that fast goes back a level (not seen at real frame rates).
+- From the 0.19.0 review, small and open: `make_painted.py`'s `keepsakes()` now adds the cliff frames on `--only ruins` and a full run, not run yet. `--levels` hard-codes the cliffs' track as `hollow`: change it with a cliffs track. `upgrade_test.py` checks a run 2 trip only: a run 3 trip (hollow in v0.18.0, cliffs now) is checked headless by `v4.json`. The lamp room is drawn 3.5 tiles wide because the camera never shows sky above row 0 in landscape.
 - Found in v0.17.0, older than it: with touch on, the touch buttons stay drawn while the Menu bar is open (the HUD skips them only for full panels). Small, for a later release.
 - A painted branch and trunk sheet from Gemini for the canopy (today drawn in code), when BC wants it.
 - `make_sounds.py` with numpy 2.5.5 rewrites the hook sounds with different bytes. Restore `hook_*.wav` from git after a full run.
@@ -201,7 +225,7 @@ Updated 2026-12-17. BC decides the order. Pick ideas by number.
 
 ## Asked for by BC, not built yet
 
-- More levels that go up and down, built around the hook (BC's go 2026-12-16). The hollow was rebuilt in 0.15.0. Level 2, the Bell Ruins, came in 0.16.0. Next: level 3 when BC picks its setting.
+- More levels that go up and down, built around the hook (BC's go 2026-12-16). The hollow was rebuilt in 0.15.0. Level 2, the Bell Ruins, came in 0.16.0. Level 3, the Lighthouse Cliffs, came in 0.19.0. Next: level 4 when BC picks its setting.
 - Suno music, optional (BC, 2026-11-16, waits on G8.7). The three dark CC0 tracks fit the mood and stay. Use Suno only for a mood BC asks for after listening, or for the second biome (idea 13).
 - Combat mode, merged from game idea N27 (BC, 2026-11-19, 2:27 PM: "merge these 2 ideas together"). An opt-in mode picked at the start of a trip. The default game stays as it is, with no bosses and no dying. Combat mode plays like Dead Cells made easier: foes that fight back, a boss at the end of the biome with a checkpoint at its door, checkpoints between biomes, extra healing, clear warnings before attacks and part of the coins kept when a run fails. Keepsakes are never lost. Reuses Wren, the whip, the moves and the rooms. Pairs with ideas 10, 12 and 13. Design notes: N27 in `IDEAS_BACKLOG.md`. Size L. Waits on the standards catch-up. Open for BC: what a failed run costs, and whether the mode is open from the start or after the first trip home.
 
@@ -281,6 +305,7 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 - 2026-12-15: BC reopened the game: "I dont like the motion of the character." A five agent review followed (motion, live 3D, gameplay, standards, research). BC: "Yes, motion first". v0.11.0 is the motion release. G4.18 to G4.20 move to v0.12.0 (override 6).
 - 2026-12-16: BC on v0.11.0: "moves much better now". Then "Yes, start 0.12.0": completion and stars, daily goals and the player level.
 - 2026-12-16: BC after v0.13.0: "I want to add more levels to this game, add areas to jump and down instead of it just being a left to right level." A roll and a grappling hook to get around fast and reach higher areas, better level designs around that, and "Remove the whip, dont lik it currently." His decision page picks the same day: pull then hold to swing, glowing hook points, keep the roll as it is, the sword and the hook yanks foes, rope colours, high and low routes, each door leads on, a fall returns to the last lit lantern, first idea lantern hook points, second idea a bell at the top. v0.14.0 is the hook and the whip out.
+- 2026-12-17: after v0.18.0 BC picked "Lighthouse cliffs" for level 3, from four settings (lighthouse cliffs, a fen village on stilts, an old stone quarry, a moonlit orchard and mill). v0.19.0.
 - 2026-12-17: after v0.17.0 BC picked "Ruins music". He said yes to downloading JRPG Music Pack #3 [Evil] (12.7 MB, CC0, OpenGameArt) and left the track pick to the game chat. v0.18.0.
 - 2026-12-17: after v0.16.0 BC picked "The bell" as the next release: a bell at the top of each level that calls Pip's cart and shows the level's secrets for the trip. v0.17.0.
 - 2026-12-16: BC picked "Gear tiers" for v0.13.0, from "a few better items in the drops, so loot gets better as you go". His go to grow the release list by four Fine items.
