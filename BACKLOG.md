@@ -1,8 +1,28 @@
 # Home by Dusk: backlog
 
-Updated 2026-12-17. BC decides the order. Pick ideas by number.
+Updated 2026-12-18. BC decides the order. Pick ideas by number.
 
 ## Done
+
+- v0.20.0 (2026-12-18), level 4 the Fen Village (BC: "Level 4", then "Fen village on stilts"). A sleepy village of huts on stilts over a misty bog. Up: across the rooftops and plank bridges with the hook, one ring into the meeting hall's bell loft. Down: boardwalks through the reeds and under the stilts, three bog pools and an old peat cutting, no hook needed. The bell lights every hut window for the trip. Four keepsakes and the eel-catcher's cache. The door leads hollow, ruins, cliffs, fen. The Menu line is two lines. Version 0.20.0, code 22.
+
+### Judgment calls in v0.20.0 (for BC)
+
+1. Level 4 is the Fen Village, 134 x 44 tiles, the widest level so far and lower than the cliffs.
+2. Run 4 plays the fen and run 5 the hollow again. Going home still starts in the hollow. A trip saved at run 4 in v0.19.1 was in the hollow: it goes on in the fen, from its start, with its gear.
+3. Six huts on stilts and a meeting hall. You walk through each hut, and its roof is a ledge. One ring leads up into the hall's bell loft, so the bell stays a reward for the climb.
+4. The first rooftops can also be climbed without the hook, up a ladder of porches on the third hut's stilts. That is a way between the routes. The hook is needed for the bell loft and to cross the peat cutting.
+5. The low route needs no hook: boardwalks through the reeds, under the stilts and down through an old peat cutting. The reed beds under the boardwalks are safe to drop into. Only the three bog pools are falls, and each sits under a hut, so a missed swing never lands in water.
+6. 14 rings, 7 lanterns and 8 foes. The hall roof and the bell loft are calm.
+7. The Menu line is now two lines. With four places on one line it no longer fit.
+8. The map is 44 rows tall, not the 46 I planned: at 46 a ring over a bog pool was out of reach from the bottom.
+9. The fen plays the hollow's music for now, as the cliffs do. A track of its own can come later.
+10. The cliffs' sign by Pip now says its door leads on to the Fen Village.
+11. Five new pictures from Gemini, about $0.57 in all, kept in the art source folder. The first far strip had soft mist that cut out badly, so it was painted again with solid shapes.
+12. The keepsakes: Tin fish off a weathervane and The ferryman's clay pipe up high, Carved wooden frog and Mud-caked locket down low. The secret is The eel-catcher's cache. The items are the Star Shards up high and the Stone Maul down low.
+13. The page's first picture changes from the hollow's bell ledge to the fen with its windows lit. The hollow still shows on the start screen and the Game Shelf card.
+14. The fen's low mist is thinner than the other levels' near the ground, so the stilts and boardwalks read. The horizon stays misty.
+15. Version 0.20.0, a minor (G6.11).
 
 - v0.19.1 (2026-12-18), landscape only (BC: "Yes, as listed" in the orientation review of every Shelf game, override 7, then "Yes, start 0.19.1"). The game plays sideways only. On Android it turns between the two sideways ways. A tall browser or desktop window shows a "Turn your device sideways to play" card, and mid-trip the game pauses with the Menu open. Kit 1.33.0 (was 1.31.0). Version 0.19.1, code 21.
 
@@ -209,8 +229,9 @@ Updated 2026-12-17. BC decides the order. Pick ideas by number.
 - BC plays v0.16.0: does the second level feel like a new place? Is the tower climb fun with the hook? Is the water clear as a place to fall? Does the run order (hollow, ruins, hollow) feel right?
 - BC plays v0.17.0: is the bell worth the climb? Does Pip coming up feel useful? Do the shining places and the edge arrows help without giving too much away?
 - BC listens to v0.18.0: does "Apocalypse" fit the ruins, or should "Ancient Evil Awakens" (the pack's other unused track) play there?
+- BC plays v0.20.0: is the rooftop run fun with the hook? Do the huts on stilts and the lit windows read well? Is the boardwalk route fair? Are four levels in a row the right length for a trip?
 - BC plays v0.19.0: is the lighthouse climb fun with the hook? Does the cargo line over the sea feel good? Is the low route through the caves fair? Is the lamp's beam worth the bell?
-- Next, from BC's picks (decision page https://bclark10121-cloud.github.io/bc-decisions/2026-12-16-home-by-dusk-hook-and-levels/): one level or one idea per release. Open picks: a cliffs track (the pack's last unused track, "Ancient Evil Awakens", or a new one), level 4 (the other three settings: a fen village on stilts, an old stone quarry, a moonlit orchard and mill), or a backlog idea.
+- Next, from BC's picks (decision page https://bclark10121-cloud.github.io/bc-decisions/2026-12-16-home-by-dusk-hook-and-levels/): one level or one idea per release. Open picks: a track for the cliffs and the fen (both play the hollow's music: the pack's last unused track, "Ancient Evil Awakens", or a new one), level 5 (BC, 2026-12-18: a climb in a moonlit orchard and mill, from the millrace at the bottom to the windmill at the top), the reworks BC picked (the Bell Ruins as a descent through the tower, the Lighthouse Cliffs as switchbacks up the cliff, one per release), or a backlog idea.
 - From the 0.19.0 fake players (G7.15), all older than 0.19.0, for BC to pick: a reload (Title, reload, Continue) restarts the run, so every chest and resting coin pays again, the cove chest and the gallery coins too (the hacker's must fix: save which chests and coins a run has taken, or keep a continued trip from paying twice). An edited save or backup code can hand out gear outside the release list (`_apply_loaded_gear` checks only the kind). Head home during a door fade does nothing and says nothing (`_busy_t`). Upright, the long star note runs off the left edge over the Menu for about 3 s. Kit: pad focus slips from the slot list onto the title's Settings button (a kit fix needs BC's yes, G0.13). In headless Chrome a door's save lands about 4 s after the fade, so a reload that fast goes back a level (not seen at real frame rates).
 - From the 0.19.0 review, small and open: `make_painted.py`'s `keepsakes()` now adds the cliff frames on `--only ruins` and a full run, not run yet. `--levels` hard-codes the cliffs' track as `hollow`: change it with a cliffs track. `upgrade_test.py` checks a run 2 trip only: a run 3 trip (hollow in v0.18.0, cliffs now) is checked headless by `v4.json`. The lamp room is drawn 3.5 tiles wide because the camera never shows sky above row 0 in landscape.
 - Found in v0.17.0, older than it: with touch on, the touch buttons stay drawn while the Menu bar is open (the HUD skips them only for full panels). Small, for a later release.
@@ -239,7 +260,7 @@ Updated 2026-12-17. BC decides the order. Pick ideas by number.
 
 ## Asked for by BC, not built yet
 
-- More levels that go up and down, built around the hook (BC's go 2026-12-16). The hollow was rebuilt in 0.15.0. Level 2, the Bell Ruins, came in 0.16.0. Level 3, the Lighthouse Cliffs, came in 0.19.0. Next: level 4 when BC picks its setting.
+- More levels that go up and down, built around the hook (BC's go 2026-12-16). The hollow was rebuilt in 0.15.0. Level 2, the Bell Ruins, came in 0.16.0. Level 3, the Lighthouse Cliffs, came in 0.19.0. Level 4, the Fen Village, came in 0.20.0. Next: level 5, a climb in a moonlit orchard and mill (BC, 2026-12-18). Then the Bell Ruins rebuilt as a descent and the Lighthouse Cliffs as switchbacks, one per release.
 - Suno music, optional (BC, 2026-11-16, waits on G8.7). The three dark CC0 tracks fit the mood and stay. Use Suno only for a mood BC asks for after listening, or for the second biome (idea 13).
 - Combat mode, merged from game idea N27 (BC, 2026-11-19, 2:27 PM: "merge these 2 ideas together"). An opt-in mode picked at the start of a trip. The default game stays as it is, with no bosses and no dying. Combat mode plays like Dead Cells made easier: foes that fight back, a boss at the end of the biome with a checkpoint at its door, checkpoints between biomes, extra healing, clear warnings before attacks and part of the coins kept when a run fails. Keepsakes are never lost. Reuses Wren, the whip, the moves and the rooms. Pairs with ideas 10, 12 and 13. Design notes: N27 in `IDEAS_BACKLOG.md`. Size L. Waits on the standards catch-up. Open for BC: what a failed run costs, and whether the mode is open from the start or after the first trip home.
 
@@ -319,6 +340,9 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 - 2026-12-15: BC reopened the game: "I dont like the motion of the character." A five agent review followed (motion, live 3D, gameplay, standards, research). BC: "Yes, motion first". v0.11.0 is the motion release. G4.18 to G4.20 move to v0.12.0 (override 6).
 - 2026-12-16: BC on v0.11.0: "moves much better now". Then "Yes, start 0.12.0": completion and stars, daily goals and the player level.
 - 2026-12-16: BC after v0.13.0: "I want to add more levels to this game, add areas to jump and down instead of it just being a left to right level." A roll and a grappling hook to get around fast and reach higher areas, better level designs around that, and "Remove the whip, dont lik it currently." His decision page picks the same day: pull then hold to swing, glowing hook points, keep the roll as it is, the sword and the hook yanks foes, rope colours, high and low routes, each door leads on, a fall returns to the last lit lantern, first idea lantern hook points, second idea a bell at the top. v0.14.0 is the hook and the whip out.
+- 2026-12-18: after v0.19.1 BC picked "Level 4", then "Fen village on stilts" (over an old stone quarry and a moonlit orchard and mill). v0.20.0.
+- 2026-12-18: BC asked for levels of different shapes ("some levels should start at the bottom and go up the entire level and other levels should be left/right and up/down"), then picked: the fen ships as the left/right level and level 5 climbs from the bottom to the top.
+- 2026-12-18: on the level shapes page BC picked: the hollow stays as today, the Bell Ruins become a descent (down through the tower), the Lighthouse Cliffs switchbacks up the cliff, the fen stays the wide village, level 5 a climb in a moonlit orchard and mill.
 - 2026-12-17: after v0.18.0 BC picked "Lighthouse cliffs" for level 3, from four settings (lighthouse cliffs, a fen village on stilts, an old stone quarry, a moonlit orchard and mill). v0.19.0.
 - 2026-12-17: after v0.17.0 BC picked "Ruins music". He said yes to downloading JRPG Music Pack #3 [Evil] (12.7 MB, CC0, OpenGameArt) and left the track pick to the game chat. v0.18.0.
 - 2026-12-17: after v0.16.0 BC picked "The bell" as the next release: a bell at the top of each level that calls Pip's cart and shows the level's secrets for the trip. v0.17.0.
