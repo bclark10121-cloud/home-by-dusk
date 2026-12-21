@@ -262,11 +262,11 @@ Updated 2026-12-18. BC decides the order. Pick ideas by number.
 
 - More levels that go up and down, built around the hook (BC's go 2026-12-16). The hollow was rebuilt in 0.15.0. Level 2, the Bell Ruins, came in 0.16.0. Level 3, the Lighthouse Cliffs, came in 0.19.0. Level 4, the Fen Village, came in 0.20.0. Next: level 5, a climb in a moonlit orchard and mill (BC, 2026-12-18). Then the Bell Ruins rebuilt as a descent and the Lighthouse Cliffs as switchbacks, one per release.
 - Suno music, optional (BC, 2026-11-16, waits on G8.7). The three dark CC0 tracks fit the mood and stay. Use Suno only for a mood BC asks for after listening, or for the second biome (idea 13).
-- Combat mode, merged from game idea N27 (BC, 2026-11-19, 2:27 PM: "merge these 2 ideas together"). An opt-in mode picked at the start of a trip. The default game stays as it is, with no bosses and no dying. Combat mode plays like Dead Cells made easier: foes that fight back, a boss at the end of the biome with a checkpoint at its door, checkpoints between biomes, extra healing, clear warnings before attacks and part of the coins kept when a run fails. Keepsakes are never lost. Reuses Wren, the whip, the moves and the rooms. Pairs with ideas 10, 12 and 13. Design notes: N27 in `IDEAS_BACKLOG.md`. Size L. Waits on the standards catch-up. Open for BC: what a failed run costs, and whether the mode is open from the start or after the first trip home.
+- Combat mode, merged from game idea N27 (BC, 2026-11-19, 2:27 PM: "merge these 2 ideas together"). An opt-in mode picked at the start of a trip. The default game stays as it is, with no bosses and no dying. Combat mode plays like an action roguelike made easier: foes that fight back, a boss at the end of the biome with a checkpoint at its door, checkpoints between biomes, extra healing, clear warnings before attacks and part of the coins kept when a run fails. Keepsakes are never lost. Reuses Wren, the whip, the moves and the rooms. Pairs with ideas 10, 12 and 13. Design notes: N27 in `IDEAS_BACKLOG.md`. Size L. Waits on the standards catch-up. Open for BC: what a failed run costs, and whether the mode is open from the start or after the first trip home.
 
 ## Ideas to choose from (BC picks by number)
 
-From the Dead Cells review, reshaped for a calm game:
+From the action roguelike review, reshaped for a calm game:
 
 1. Keepsake doors. Each keepsake opens a small new path for good, the way runes open new routes. The owl feather could give a wall jump, the iron key opens a locked gate.
 2. Blueprints. Rare foes drop a sketch of a new weapon or ability. Bring it home and it can show up on later trips. The set of gear grows over time.
@@ -279,7 +279,7 @@ From the Dead Cells review, reshaped for a calm game:
 9. Calm streak rooms. Clear a small room without being touched for a bonus chest. Failing costs nothing.
 10. Elite foes. A glowing foe carries an item and more coins. Still low risk.
 11. A minimap and a journal map that fills in as you explore, with marks for found secrets.
-12. Shuffled rooms. The level is built from handmade rooms in a new order each run, as Dead Cells mixes handmade tiles with a generated layout.
+12. Shuffled rooms. The level is built from handmade rooms in a new order each run, as action roguelikes mix handmade tiles with a generated layout.
 13. A second biome reached through the door after a few runs (after the feel is tuned).
 14. Outfits for Wren bought with coins. Looks only.
 15. A Christmas theme toggle (G4.5).
@@ -327,7 +327,7 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 
 - 2026-11-15: name Home by Dusk. The trip ends through the energy meter. Hybrid carry-over: coins and keepsakes stay, gear resets on the trip home. 2D pixel art in Godot 2D.
 - 2026-11-15: two weapons and two abilities at once, support 20 of each, gear from secrets, foes and the merchant at the end of each level, foes drop coins, one small level until the gameplay is tuned, the player can jump, the hero through the Claude, Gemini and Meshy workflow.
-- 2026-11-15: the Dead Cells files on Drive are the game's own files. Reference only. Nothing from them goes into this game.
+- 2026-11-15: the reference game's files on Drive are that game's own files. Reference only. Nothing from them goes into this game.
 - 2026-11-15: v0.1.0 is too low in resolution. Back to design. Of five directions BC chose number 4, the painted storybook: Gemini-painted scenery and props, Wren rendered in HD to match.
 - 2026-11-15: after v0.2.0, the next release adds music from Patch.gg and improves the motion of using weapons, which felt very stiff. BC heard no music in v0.2.0.
 - 2026-11-15: keep a dark, spooky vibe to the game.
@@ -347,7 +347,7 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 - 2026-12-17: after v0.17.0 BC picked "Ruins music". He said yes to downloading JRPG Music Pack #3 [Evil] (12.7 MB, CC0, OpenGameArt) and left the track pick to the game chat. v0.18.0.
 - 2026-12-17: after v0.16.0 BC picked "The bell" as the next release: a bell at the top of each level that calls Pip's cart and shows the level's secrets for the trip. v0.17.0.
 - 2026-12-16: BC picked "Gear tiers" for v0.13.0, from "a few better items in the drops, so loot gets better as you go". His go to grow the release list by four Fine items.
-- 2026-11-19, 2:27 PM: "merge these 2 ideas together". Game idea N27 (Dead Cells, made easier) joins Home by Dusk as an opt-in combat mode with bosses. The default game keeps no bosses and no dying.
+- 2026-11-19, 2:27 PM: "merge these 2 ideas together". Game idea N27 (an action roguelike, made easier) joins Home by Dusk as an opt-in combat mode with bosses. The default game keeps no bosses and no dying.
 
 ## v0.7.0 (2026-11-17, Release 6)
 
