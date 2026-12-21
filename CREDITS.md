@@ -24,7 +24,7 @@ v0.1.0 and v0.2.0 carried "Grasslands" by the same maker (JRPG Pack 1: Explorati
 
 ## Inspiration
 
-- The run loop is inspired by Dead Cells (Motion Twin and Evil Empire). Ideas only. No art, sound, names, data or code from it (G8.4).
+- The run loop is inspired by action roguelikes. Ideas only. No art, sound, names, data or code from any other game (G8.4).
 
 ## Tools
 
